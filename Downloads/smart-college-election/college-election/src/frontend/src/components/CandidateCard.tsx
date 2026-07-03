@@ -1,17 +1,11 @@
 import type { Candidate } from "@/types/election";
 import { Check } from "lucide-react";
-import { memo } from "react";
+import { memo, useState } from "react";
 
 interface CandidateCardProps {
   candidate: Candidate;
   isSelected: boolean;
   onSelect: (id: string) => void;
-}
-
-function getAvatarUrl(candidateName: string) {
-  const seed = encodeURIComponent(candidateName);
-
-  return `https://api.dicebear.com/7.x/initials/svg?seed=${seed}&backgroundColor=dbeafe,bfdbfe,e0f2fe&fontWeight=700`;
 }
 
 export const CandidateCard = memo(function CandidateCard({
@@ -22,7 +16,16 @@ export const CandidateCard = memo(function CandidateCard({
   const candidateId = candidate?.id ?? "";
   const candidateName = candidate?.name ?? "Candidate";
   const candidateDescription = candidate?.description ?? "";
-  const avatarUrl = getAvatarUrl(candidateName);
+  const candidateImageUrl = candidate?.imageUrl ?? "";
+  const [failedImageUrl, setFailedImageUrl] = useState("");
+  const candidateInitials = candidateName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+  const shouldShowImage =
+    Boolean(candidateImageUrl) && failedImageUrl !== candidateImageUrl;
 
   return (
     <button
@@ -33,7 +36,7 @@ export const CandidateCard = memo(function CandidateCard({
       }}
       aria-pressed={isSelected}
       aria-label={`${isSelected ? "Selected: " : "Select "}${candidateName}`}
-      className={`group relative flex h-full min-h-[254px] w-full min-w-0 cursor-pointer appearance-none flex-col items-center justify-center overflow-hidden rounded-2xl border bg-white p-5 text-center transition duration-300 ease-in-out hover:scale-[1.02] hover:bg-[#fdfdfd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+      className={`group relative flex h-full min-h-[254px] w-full min-w-0 cursor-pointer appearance-none flex-col items-center justify-between overflow-hidden rounded-2xl border bg-white p-5 text-center transition duration-300 ease-in-out hover:scale-[1.02] hover:bg-[#fdfdfd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
         isSelected
           ? "border-blue-500"
           : "border-slate-200 hover:border-blue-200"
@@ -59,22 +62,31 @@ export const CandidateCard = memo(function CandidateCard({
         </span>
       )}
 
-      <span className="mx-auto mt-1 flex h-[clamp(5rem,10vh,7rem)] w-[clamp(5rem,10vh,7rem)] shrink-0 items-center justify-center rounded-full bg-blue-50 p-1.5">
+      {shouldShowImage ? (
         <img
-          src={avatarUrl}
-          alt=""
+          src={candidateImageUrl}
+          alt={candidateName}
           width={112}
           height={112}
-          className="h-full w-full rounded-full object-cover"
+          loading="lazy"
+          decoding="async"
+          onError={() => {
+            setFailedImageUrl(candidateImageUrl);
+          }}
+          className="mx-auto mt-1 h-28 w-28 shrink-0 rounded-lg bg-blue-50 object-cover"
           draggable={false}
         />
-      </span>
+      ) : (
+        <span className="mx-auto mt-1 flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-blue-50 font-display text-2xl font-bold text-blue-700">
+          {candidateInitials || "?"}
+        </span>
+      )}
 
-      <span className="mt-4 block min-h-0 flex-1">
+      <span className="mt-4 block min-h-0 w-full flex-1">
         <span className="line-clamp-2 font-display text-[clamp(1rem,1.25vw,1.2rem)] font-bold leading-tight text-slate-950">
           {candidateName}
         </span>
-        <span className="mx-auto mt-2 block line-clamp-3 max-w-[16rem] text-[clamp(0.78rem,0.9vw,0.9rem)] leading-5 text-slate-500">
+        <span className="mx-auto mt-2 block line-clamp-3 max-w-[16rem] text-sm leading-5 text-gray-700">
           {candidateDescription}
         </span>
       </span>

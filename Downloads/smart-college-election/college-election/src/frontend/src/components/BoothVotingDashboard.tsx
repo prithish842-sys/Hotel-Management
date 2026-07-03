@@ -73,65 +73,31 @@ function shouldTreatAsQueuedWrite(error: unknown, writeStarted = true) {
   return isNetworkRelatedError(error) || (writeStarted && isBrowserOffline());
 }
 
-function createBeepAudioUrl() {
-  const sampleRate = 44_100;
-  const duration = 0.16;
-  const frequency = 880;
-  const sampleCount = Math.floor(sampleRate * duration);
-  const buffer = new ArrayBuffer(44 + sampleCount * 2);
-  const view = new DataView(buffer);
-
-  const writeString = (offset: number, value: string) => {
-    for (let index = 0; index < value.length; index += 1) {
-      view.setUint8(offset + index, value.charCodeAt(index));
-    }
-  };
-
-  writeString(0, "RIFF");
-  view.setUint32(4, 36 + sampleCount * 2, true);
-  writeString(8, "WAVE");
-  writeString(12, "fmt ");
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, 1, true);
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * 2, true);
-  view.setUint16(32, 2, true);
-  view.setUint16(34, 16, true);
-  writeString(36, "data");
-  view.setUint32(40, sampleCount * 2, true);
-
-  for (let index = 0; index < sampleCount; index += 1) {
-    const fade = 1 - index / sampleCount;
-    const sample =
-      Math.sin((2 * Math.PI * frequency * index) / sampleRate) * fade * 0.25;
-    view.setInt16(44 + index * 2, sample * 0x7fff, true);
-  }
-
-  return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
-}
+type WindowWithWebkitAudioContext = Window & {
+  webkitAudioContext?: typeof AudioContext;
+};
 
 function playSuccessBeep() {
-  if (typeof window === "undefined" || typeof Audio === "undefined") return;
-
-  let audioUrl = "";
+  if (typeof window === "undefined") return;
 
   try {
-    audioUrl = createBeepAudioUrl();
-    const audio = new Audio(audioUrl);
-    audio.volume = 0.45;
-    audio.addEventListener(
-      "ended",
-      () => {
-        URL.revokeObjectURL(audioUrl);
-      },
-      { once: true },
-    );
-    void audio.play().catch(() => {
-      URL.revokeObjectURL(audioUrl);
-    });
+    const AudioContextConstructor =
+      window.AudioContext ||
+      (window as WindowWithWebkitAudioContext).webkitAudioContext;
+    if (!AudioContextConstructor) return;
+
+    const audioCtx = new AudioContextConstructor();
+    const oscillator = audioCtx.createOscillator();
+    oscillator.type = "square";
+    oscillator.frequency.setValueAtTime(1000, audioCtx.currentTime);
+    const gainNode = audioCtx.createGain();
+    gainNode.gain.setValueAtTime(1, audioCtx.currentTime);
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + 2.0);
   } catch {
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    return;
   }
 }
 
@@ -472,7 +438,7 @@ export const BoothVotingDashboard = memo(function BoothVotingDashboard({
     finalSubmitResetTimeoutRef.current = setTimeout(() => {
       resetBoothForNextVoter();
       finalSubmitResetTimeoutRef.current = null;
-    }, 3000);
+    }, 5000);
   }, [resetBoothForNextVoter]);
 
   const handleVote = useCallback(
@@ -632,7 +598,7 @@ export const BoothVotingDashboard = memo(function BoothVotingDashboard({
       setTimeout(() => {
         setIsFinalSubmitting(false);
         setView("success");
-      }, 3000);
+      }, 5000);
     } catch (writeError) {
       const code = getFirestoreErrorCode(writeError);
 
