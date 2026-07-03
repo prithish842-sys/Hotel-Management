@@ -1,22 +1,14 @@
-import candidatePhoto01 from "../../../../../toWEBP/20251212_143332.webp";
-import candidatePhoto02 from "../../../../../toWEBP/Dharshan.B.webp";
-import candidatePhoto03 from "../../../../../toWEBP/Dhiwinprabha.R.webp";
-import candidatePhoto04 from "../../../../../toWEBP/Kaviya shree.S.webp";
-import candidatePhoto05 from "../../../../../toWEBP/NAVEEN S.webp";
-import candidatePhoto07 from "../../../../../toWEBP/Thayalan.S.webp";
-import candidatePhoto08 from "../../../../../toWEBP/WhatsApp Image 2026-07-03 at 11.33.50 AM.webp";
-import candidatePhoto06 from "../../../../../toWEBP/pm_1780414339404_cmp.jpg.webp";
 import type { Candidate, Position } from "../types/election";
 
 const CANDIDATE_PHOTOS = [
-  candidatePhoto01,
-  candidatePhoto02,
-  candidatePhoto03,
-  candidatePhoto04,
-  candidatePhoto05,
-  candidatePhoto06,
-  candidatePhoto07,
-  candidatePhoto08,
+  "/toWEBP/20251212_143332.webp",
+  "/toWEBP/Dharshan.B.webp",
+  "/toWEBP/Dhiwinprabha.R.webp",
+  "/toWEBP/Kaviya shree.S.webp",
+  "/toWEBP/NAVEEN S.webp",
+  "/toWEBP/pm_1780414339404_cmp.jpg.webp",
+  "/toWEBP/Thayalan.S.webp",
+  "/toWEBP/WhatsApp Image 2026-07-03 at 11.33.50 AM.webp",
 ] as const;
 
 function getCandidateImage(slotIndex: number) {
