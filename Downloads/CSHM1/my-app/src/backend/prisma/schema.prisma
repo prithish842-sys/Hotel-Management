@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Room {
+  id         Int       @id @default(autoincrement())
+  roomNumber String    @unique
+  floor      Int
+  type       String
+  status     String    @default("AVAILABLE")
+  price      Float
+  bookings   Booking[]
+}
+
+model Booking {
+  id            Int      @id @default(autoincrement())
+  guestName     String
+  room_id       Int
+  checkInDate   DateTime
+  checkOutDate  DateTime
+  status        String   @default("ACTIVE")
+  totalAmount   Float
+  room          Room     @relation(fields: [room_id], references: [id])
+}

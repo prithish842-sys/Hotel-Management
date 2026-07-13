@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+out/
+coverage/
+
+# Vite / React caches
+.vite/
+.cache/
+
+# Node.js logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Prisma / SQLite local databases
+dev.db
+dev.db-journal
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Runtime and temporary files
+*.local
+*.tmp
+*.temp
+.tmp/
+tmp/
+temp/
+
+# Package manager caches
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Optional deployment/tooling output
+.vercel/
+.netlify/

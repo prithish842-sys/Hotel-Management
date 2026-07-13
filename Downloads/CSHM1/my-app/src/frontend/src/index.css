@@ -1,0 +1,315 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Front Desk — Hotel PMS Design System
+   Monochrome neutrals + single emerald accent. Dual mode.
+   ============================================================ */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 300 700;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 300 700;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 300 700;
+}
+
+@layer base {
+  :root {
+    /* === Core surfaces (cool neutral white) === */
+    --radius: 0.5rem;
+    --background: 0.99 0 0;
+    --foreground: 0.21 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.21 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.21 0 0;
+
+    /* === Monochrome neutrals === */
+    --primary: 0.21 0 0;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.96 0 0;
+    --secondary-foreground: 0.21 0 0;
+    --muted: 0.97 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    /* === Accent (emerald — single accent color per design brief) === */
+    --accent: 0.7 0.15 155;
+    --accent-foreground: 0.99 0 0;
+
+    /* === Status === */
+    --destructive: 0.58 0.22 27;
+    --destructive-foreground: 0.99 0 0;
+    --success: 0.7 0.15 155;
+    --success-foreground: 0.99 0 0;
+    --warning: 0.75 0.15 75;
+    --warning-foreground: 0.21 0 0;
+
+    /* === Lines & rings === */
+    --border: 0.92 0 0;
+    --input: 0.92 0 0;
+    --ring: 0.21 0 0;
+
+    /* === Chart palette (monochrome + emerald) === */
+    --chart-1: 0.21 0 0;
+    --chart-2: 0.45 0 0;
+    --chart-3: 0.7 0.15 155;
+    --chart-4: 0.6 0 0;
+    --chart-5: 0.75 0 0;
+
+    /* === Sidebar === */
+    --sidebar: 1 0 0;
+    --sidebar-foreground: 0.21 0 0;
+    --sidebar-primary: 0.21 0 0;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.21 0 0;
+    --sidebar-border: 0.92 0 0;
+    --sidebar-ring: 0.7 0.15 155;
+
+    /* === Fonts === */
+    --font-display: "Space Grotesk", "Inter", sans-serif;
+    --font-body: "Inter", "Figtree", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+
+    /* === Emerald accent tokens === */
+    --emerald: 0.7 0.15 155;
+    --emerald-soft: 0.92 0.05 155;
+    --emerald-deep: 0.55 0.16 155;
+
+    /* === Gradients === */
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.21 0 0) 0%,
+      oklch(0.32 0 0) 100%
+    );
+    --gradient-subtle: linear-gradient(
+      180deg,
+      oklch(1 0 0 / 0.6) 0%,
+      oklch(0.97 0 0 / 0.9) 100%
+    );
+
+    /* === Motion === */
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-luxe: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* === Shadows (subtle, only on hover) === */
+    --shadow-subtle: 0 1px 2px oklch(0.21 0 0 / 0.04), 0 1px 3px
+      oklch(0.21 0 0 / 0.03);
+    --shadow-elevated: 0 8px 24px -8px oklch(0.21 0 0 / 0.12), 0 2px 8px
+      oklch(0.21 0 0 / 0.06);
+  }
+
+  .dark {
+    /* === Core surfaces (near-black neutral) === */
+    --background: 0.16 0 0;
+    --foreground: 0.93 0 0;
+    --card: 0.19 0 0;
+    --card-foreground: 0.93 0 0;
+    --popover: 0.19 0 0;
+    --popover-foreground: 0.93 0 0;
+
+    /* === Monochrome neutrals === */
+    --primary: 0.93 0 0;
+    --primary-foreground: 0.16 0 0;
+    --secondary: 0.24 0 0;
+    --secondary-foreground: 0.93 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.6 0 0;
+
+    /* === Accent (emerald — single accent color per design brief) === */
+    --accent: 0.72 0.15 155;
+    --accent-foreground: 0.16 0 0;
+
+    /* === Status === */
+    --destructive: 0.64 0.22 27;
+    --destructive-foreground: 0.99 0 0;
+    --success: 0.72 0.15 155;
+    --success-foreground: 0.16 0 0;
+    --warning: 0.78 0.15 75;
+    --warning-foreground: 0.16 0 0;
+
+    /* === Lines & rings === */
+    --border: 0.28 0 0;
+    --input: 0.28 0 0;
+    --ring: 0.93 0 0;
+
+    /* === Chart palette === */
+    --chart-1: 0.93 0 0;
+    --chart-2: 0.6 0 0;
+    --chart-3: 0.72 0.15 155;
+    --chart-4: 0.45 0 0;
+    --chart-5: 0.35 0 0;
+
+    /* === Sidebar === */
+    --sidebar: 0.14 0 0;
+    --sidebar-foreground: 0.93 0 0;
+    --sidebar-primary: 0.93 0 0;
+    --sidebar-primary-foreground: 0.16 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.93 0 0;
+    --sidebar-border: 0.26 0 0;
+    --sidebar-ring: 0.72 0.15 155;
+
+    /* === Emerald accent tokens === */
+    --emerald: 0.72 0.15 155;
+    --emerald-soft: 0.3 0.06 155;
+    --emerald-deep: 0.6 0.16 155;
+
+    /* === Shadows === */
+    --shadow-subtle: 0 1px 2px oklch(0 0 0 / 0.3), 0 1px 3px oklch(0 0 0 / 0.2);
+    --shadow-elevated: 0 8px 24px -8px oklch(0 0 0 / 0.5), 0 2px 8px
+      oklch(0 0 0 / 0.3);
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html {
+    color-scheme: light dark;
+  }
+  ::selection {
+    background: oklch(0.7 0.15 155 / 0.2);
+    color: oklch(0.21 0 0);
+  }
+  .dark ::selection {
+    background: oklch(0.72 0.15 155 / 0.25);
+    color: oklch(0.93 0 0);
+  }
+}
+
+@theme {
+  --radius: 0.5rem;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", "Figtree", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+}
+
+@layer utilities {
+  /* === Transitions === */
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  .transition-luxe {
+    transition: var(--transition-luxe);
+  }
+
+  /* === Shadows === */
+  .shadow-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* === Gradients === */
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+  .bg-gradient-subtle {
+    background-image: var(--gradient-subtle);
+  }
+
+  /* === Emerald accent surfaces === */
+  .surface-emerald {
+    background: oklch(var(--emerald));
+    color: oklch(var(--success-foreground));
+  }
+  .surface-emerald-soft {
+    background: oklch(var(--emerald-soft));
+    color: oklch(var(--emerald-deep));
+  }
+
+  /* === Hairline divider === */
+  .hairline {
+    border-color: oklch(var(--border));
+  }
+
+  /* === Letter-spaced eyebrow label === */
+  .eyebrow {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: oklch(var(--muted-foreground));
+  }
+
+  /* === Emerald accent rule under headings === */
+  .accent-rule {
+    position: relative;
+  }
+  .accent-rule::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.5rem;
+    width: 2rem;
+    height: 2px;
+    background: oklch(var(--emerald));
+  }
+}
+
+/* ============================================================
+   Reduced-motion fallback
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  /* === Quill editor minimal theming === */
+  .note-quill .ql-toolbar {
+    border-color: oklch(var(--border));
+    background: oklch(var(--muted));
+  }
+  .note-quill .ql-editor {
+    color: oklch(var(--foreground));
+    background: oklch(var(--card));
+    min-height: 200px;
+  }
+  .note-quill .ql-snow .ql-stroke {
+    stroke: oklch(var(--muted-foreground));
+  }
+  .note-quill .ql-snow .ql-fill {
+    fill: oklch(var(--muted-foreground));
+  }
+  .note-quill .ql-picker {
+    color: oklch(var(--muted-foreground));
+  }
+  .note-quill .ql-picker-label {
+    color: oklch(var(--muted-foreground));
+  }
+  .note-quill .ql-tooltip {
+    background: oklch(var(--popover));
+    border-color: oklch(var(--border));
+    color: oklch(var(--foreground));
+  }
+}
